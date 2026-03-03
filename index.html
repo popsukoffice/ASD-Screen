@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Autism Evidence Questionnaire (DSM-5)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1b2d50;--teal:#2e8b7a;--teal-lt:#eaf4f2;--amber:#d97a2e;--amber-lt:#fdf1e6;--red:#c0392b;--green:#27734a;--slate:#4a5568;--mid:#6b7280;--border:#dde3ed;--bg:#f4f6fb;--fh:'Playfair Display',Georgia,serif;--fb:'DM Sans',-apple-system,sans-serif;--r:14px;--sh:0 2px 18px rgba(27,45,80,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:var(--fb);color:var(--navy);font-size:16px;line-height:1.65;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+input,textarea,select,button{font-family:var(--fb);font-size:15px}
+.hdr{background:var(--navy);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 3px 16px rgba(0,0,0,.28)}
+.hdr h1{font-family:var(--fh);color:#fff;font-size:16px;line-height:1.2}
+.hdr .sub{color:rgba(255,255,255,.5);font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.pct{background:rgba(255,255,255,.12);color:#fff;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600}
+.sv-bar{background:var(--teal);color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:500;transition:opacity .4s;height:34px}
+.sv-bar.hidden{opacity:0;pointer-events:none}
+.snav{display:flex;gap:6px;padding:10px 14px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--border);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snav::-webkit-scrollbar{display:none}
+.npill{flex:0 0 auto;padding:6px 13px;border-radius:20px;font-size:12.5px;font-weight:500;border:1.5px solid var(--border);background:#fff;color:var(--slate);cursor:pointer;white-space:nowrap;transition:all .15s}
+.npill.act{background:var(--navy);border-color:var(--navy);color:#fff}
+.npill.vis{border-color:var(--teal);color:var(--teal)}
+.fw{max-width:780px;margin:0 auto;padding:16px 16px 60px}
+.sh{margin:22px 0 14px}
+.sbadge{display:inline-flex;align-items:center;background:var(--navy);color:#fff;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:8px}
+.sh h2{font-family:var(--fh);font-size:21px;margin-bottom:4px}
+.sh p{font-size:14px;color:var(--slate)}
+.card{background:#fff;border-radius:var(--r);padding:20px;margin-bottom:12px;box-shadow:var(--sh)}
+.card label{display:block;font-size:14px;font-weight:500;color:var(--navy);margin-bottom:7px}
+.card input[type=text],.card input[type=email],.card input[type=date],.card select,.card textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-size:16px;color:var(--navy);background:var(--bg);transition:border-color .15s;-webkit-appearance:none;border-radius:8px}
+.card input:focus,.card select:focus,.card textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+.card textarea{min-height:76px;resize:vertical;overflow-y:scroll;-webkit-appearance:none;border-radius:8px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.fr{grid-template-columns:1fr}}
+.hint{font-size:12px;color:var(--mid);font-style:italic;margin-bottom:8px;margin-top:-2px}
+.rating-table{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:12px}
+.rating-head{background:var(--bg);padding:14px;border-bottom:1px solid var(--border);font-weight:600;font-size:14px;color:var(--navy)}
+.rating-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;border-bottom:1px solid var(--border);padding:12px;align-items:center;gap:10px}
+@supports(display:grid){.rating-row{grid-auto-flow:dense}}
+.rating-row:last-child{border-bottom:none}
+.rating-desc{font-size:13px;color:var(--navy);font-weight:500}
+.rating-desc-small{font-size:11px;color:var(--mid);margin-top:3px;font-style:italic}
+.rating-cell{display:flex;justify-content:center;align-items:center}
+.rating-cell input{width:20px;height:20px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+.rating-label{text-align:center;font-size:11px;color:var(--mid);font-weight:500}
+.impact-box{background:var(--amber-lt);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px;margin:12px 0;border:1.5px solid #e8b580}
+.impact-box label{color:var(--amber);font-weight:600;display:block;margin-bottom:8px}
+.impact-box textarea{width:100%;padding:10px 12px;border:1.5px solid #e8b580;border-radius:8px;font-size:14px;color:var(--navy);background:#fff;min-height:60px;resize:vertical}
+.infobox{background:var(--teal-lt);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;padding:15px 17px;margin:18px 0;font-size:14px;color:var(--navy)}
+.infobox strong{display:block;color:#1b5f52;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.btn{display:block;width:100%;padding:14px 20px;border-radius:10px;border:none;font-size:15px;font-weight:700;cursor:pointer;text-align:center;transition:transform .1s;min-height:44px;display:flex;align-items:center;justify-content:center}
+.btn:active{transform:scale(.98)}
+.btp{background:var(--teal);color:#fff;margin-bottom:10px;box-shadow:0 4px 14px rgba(46,139,122,.35)}
+.bts{background:#fff;color:var(--navy);border:1.5px solid var(--border);margin-bottom:10px}
+.btf{background:var(--navy);color:#fff;box-shadow:0 4px 14px rgba(27,45,80,.35)}
+.bte{background:#2c7a2c;color:#fff;box-shadow:0 4px 14px rgba(44,122,44,.35)}
+.nbs{display:flex;gap:10px;margin-top:24px}
+.nbs .btn{flex:1}
+.dw{max-width:600px;margin:40px auto;padding:16px;text-align:center}
+.dc{background:#fff;border-radius:22px;padding:28px;box-shadow:var(--sh)}
+.dc h2{font-family:var(--fh);font-size:22px;margin-bottom:10px}
+.dc p{color:var(--slate);font-size:14px;margin-bottom:12px}
+.iw{max-width:560px;margin:40px auto;padding:16px}
+.ic{background:#fff;border-radius:22px;padding:32px 28px;box-shadow:var(--sh)}
+.ic h2{font-family:var(--fh);font-size:24px;margin-bottom:4px}
+.ic .st{color:var(--mid);font-size:14px;margin-bottom:20px}
+.summary-section{background:#fff;border-radius:var(--r);padding:20px;margin-bottom:12px;box-shadow:var(--sh)}
+.summary-section h3{font-family:var(--fh);font-size:16px;color:var(--navy);margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid var(--teal)}
+.summary-item{margin:8px 0;font-size:14px;line-height:1.5;word-wrap:break-word}
+.summary-item strong{color:var(--navy);display:block;margin-bottom:2px}
+.score-box{display:inline-block;background:var(--teal);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;margin:0 4px}
+.score-low{background:#27734a}
+.score-med{background:#d97a2e}
+.score-high{background:#c0392b}
+.report-text{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:16px;font-size:12px;line-height:1.7;white-space:pre-wrap;max-height:400px;overflow-y:auto;color:var(--navy)}
+
+@media(max-width:768px){
+.rating-row{grid-template-columns:1fr;gap:6px;padding:10px}
+.rating-desc{margin-bottom:8px;font-size:12px}
+.rating-cell{flex-direction:row;gap:8px;justify-content:space-around;padding:8px 0}
+.rating-label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px}
+.rating-label input{width:18px;height:18px}
+.fw{padding:12px 12px 60px}
+.sh{margin:16px 0 10px}
+.sh h2{font-size:18px}
+.card{padding:14px;margin-bottom:10px}
+.card input,.card textarea,.card select{font-size:16px;padding:10px 12px}
+.impact-box{padding:12px;margin:10px 0}
+.impact-box label{font-size:13px;margin-bottom:6px}
+.impact-box textarea{font-size:14px;min-height:50px;padding:8px}
+.summary-section{padding:14px;margin-bottom:10px}
+.summary-section h3{font-size:14px;margin-bottom:6px}
+.summary-item{font-size:12px;margin:6px 0}
+.score-box{font-size:11px;padding:6px 10px;margin:4px 2px}
+.btn{padding:12px 16px;font-size:14px;margin-bottom:8px}
+.nbs{gap:8px;margin-top:16px}
+.nbs .btn{flex:1}
+.snav{gap:4px;padding:8px 10px}
+.npill{padding:5px 10px;font-size:11px}
+.hdr{padding:10px 14px}
+.hdr h1{font-size:14px}
+.hdr .sub{font-size:10px}
+.pct{font-size:11px;padding:3px 8px}
+.rating-table{margin-bottom:10px}
+.dw{margin:20px auto;padding:12px}
+.dc{padding:20px}
+.dc h2{font-size:18px}
+.infobox{padding:12px 14px;font-size:12px;margin:12px 0}
+}
+
+@media(max-width:480px){
+.rating-cell{width:100%}
+.fr{grid-template-columns:1fr;gap:10px}
+.snav{gap:3px;padding:6px 8px}
+.npill{padding:4px 8px;font-size:10px}
+.fw{padding:10px 10px 60px}
+.card{padding:12px}
+.sh h2{font-size:16px}
+.summary-section h3{font-size:13px}
+.summary-item{font-size:11px}
+.rating-label{font-size:9px;gap:2px}
+.rating-label input{width:16px;height:16px}
+.report-text{font-size:11px;padding:12px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const SK = 'autism_evidence_v2';
+
+const SECS = [
+  {id: 'select', t: 'Select Version'},
+  {id: 'det', t: 'Child Details'},
+  {id: 'a_social', t: 'A: Social Communication'},
+  {id: 'b_rrb', t: 'B: Repetitive Behaviours'},
+  {id: 'c_dev', t: 'C: Developmental Criteria'},
+  {id: 'd_subscales', t: 'D: Communication Subscales'},
+  {id: 'e_regulation', t: 'E: Emotional Regulation'},
+  {id: 'f_adaptive', t: 'F: Adaptive Functioning'},
+  {id: 'g_safety', t: 'G: Safety Awareness'},
+];
+
+let ST = {phase: 'intro', si: 0, d: {}, version: ''};
+
+function lST() { try { const s = localStorage.getItem(SK); if (s) { const p = JSON.parse(s); ST.d = p.d || {}; ST.si = p.si || 0; ST.version = p.version || ''; return true; } } catch (e) {} return false; }
+function sST() { try { localStorage.setItem(SK, JSON.stringify({d: ST.d, si: ST.si, version: ST.version})); } catch (e) {} }
+function sv(k, v) { ST.d[k] = v; sST(); fSave(); }
+function gv(k, def = '') { return ST.d[k] !== undefined ? ST.d[k] : def; }
+function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+let _st = null;
+function fSave() { const b = document.getElementById('svb'); if (!b) return; b.classList.remove('hidden'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.add('hidden'), 2000); }
+
+function render() {
+  const a = document.getElementById('app');
+  if (ST.phase === 'intro') { a.innerHTML = rIntro(); return; }
+  if (ST.phase === 'done') { a.innerHTML = rDone(); return; }
+  a.innerHTML = rForm(); bForm(); window.scrollTo(0, 0);
+}
+
+function rIntro() {
+  return `<div class="iw"><div class="ic">
+  <h2>Autism Evidence Questionnaire</h2>
+  <div class="st">DSM-5 Domains Assessment with Auto-Scoring</div>
+  <p style="font-size:14px;color:#4a5568;margin-bottom:20px">This questionnaire gathers observational evidence across DSM-5 autism domains. Select your role:</p>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <button class="btn btp" onclick="startVersion('parent')">👨‍👩‍👧 Parent/Carer Version</button>
+    <button class="btn btp" onclick="startVersion('school')">🏫 School Staff Version</button>
+  </div>
+  </div></div>`;
+}
+
+function startVersion(v) {
+  ST.version = v;
+  ST.phase = 'form';
+  ST.si = 1;
+  sST();
+  render();
+}
+
+function rForm() {
+  const sec = SECS[ST.si];
+  const pct = Math.round(ST.si / (SECS.length - 1) * 100);
+  return `<header class="hdr"><div><h1>Autism Evidence Questionnaire</h1><div class="sub">${ST.version === 'parent' ? 'Parent/Carer' : 'School Staff'} Version · DSM-5</div></div><span class="pct">${pct}%</span></header>
+  <div id="svb" class="sv-bar hidden">✓ Saved</div>
+  <nav class="snav">${SECS.map((s, i) => `<button class="npill${i === ST.si ? ' act' : i < ST.si ? ' vis' : ''}" onclick="goSec(${i})">${s.t}</button>`).join('')}</nav>
+  <div class="fw" id="fw">
+    ${rSec(sec)}
+    <div class="nbs">
+      ${ST.si > 0 ? '<button class="btn bts" onclick="prevSec()">← Back</button>' : ''}
+      ${ST.si < SECS.length - 1 ? '<button class="btn btp" onclick="nextSec()">Continue →</button>' : '<button class="btn btf" onclick="finishSec()">Complete & Score ✓</button>'}
+    </div>
+  </div>`;
+}
+
+function goSec(n) { cAll(); ST.si = n; sST(); render(); }
+function prevSec() { cAll(); ST.si--; sST(); render(); }
+function nextSec() { cAll(); ST.si++; sST(); render(); }
+function finishSec() { cAll(); ST.phase = 'done'; sST(); render(); }
+
+function rSec(sec) {
+  if (sec.id === 'select') return '';
+  
+  if (sec.id === 'det') return `<div class="sh"><span class="sbadge">1. Child Details</span><h2>👶 About the Child</h2></div>
+  <div class="card"><div class="fr"><div><label>Child Surname</label><input type="text" id="fi_surname" value="${esc(gv('surname'))}" placeholder="Surname"></div>
+  <div><label>Child Forename</label><input type="text" id="fi_forename" value="${esc(gv('forename'))}" placeholder="Forename"></div></div></div>
+  <div class="card"><div class="fr"><div><label>Date of Birth</label><input type="date" id="fi_dob" value="${gv('dob')}"></div>
+  <div><label>Age</label><input type="text" id="fi_age" value="${esc(gv('age'))}" placeholder="e.g. 5 years 3 months"></div></div></div>
+  <div class="card"><div class="fr"><div><label>${ST.version === 'parent' ? 'Your Name' : 'Staff Member Name'}</label><input type="text" id="fi_assessor" value="${esc(gv('assessor'))}" placeholder="Full name"></div>
+  <div><label>${ST.version === 'parent' ? 'Relationship' : 'Role'}</label><input type="text" id="fi_role" value="${esc(gv('role'))}" placeholder="${ST.version === 'parent' ? 'Parent/Carer' : 'Teacher/TA'}"></div></div></div>
+  <div class="card"><label>Date of Assessment</label><input type="date" id="fi_date" value="${gv('date')}"></div>`;
+
+  if (sec.id === 'a_social') return `<div class="sh"><span class="sbadge">2. Social Communication & Interaction</span><h2>💬 DSM-5 Domain A</h2></div>
+  <div class="infobox"><strong>Rating Scale</strong><br>0 = Not observed | 1 = Occasionally/mild | 2 = Frequently/significant | 3 = Very frequently/severe</div>
+  ${rRatingTable('a1', 'A1: Social-Emotional Reciprocity', 'Limited or inconsistent response to social approaches. Examples: little/no response to name; does not initiate interaction; minimal shared enjoyment.')}
+  ${rImpactBox('a1', 'How does this affect your child? How do you help them with social interactions?')}
+  ${rRatingTable('a2', 'A2: Nonverbal Communication', 'Difficulty using or understanding gestures, expressions, or gaze. Examples: avoids eye contact; rarely points; limited facial expressions.')}
+  ${rImpactBox('a2', 'How does this impact them? What strategies help them communicate?')}
+  ${rRatingTable('a3', 'A3: Relationships & Social Play', 'Challenges with peer engagement or adapting play. Examples: prefers to play alone; limited interest in peers; does not join group play.')}
+  ${rImpactBox('a3', 'How does this affect friendships? How do you support peer interactions?')}`;
+
+  if (sec.id === 'b_rrb') return `<div class="sh"><span class="sbadge">3. Restricted & Repetitive Behaviours</span><h2>🔄 DSM-5 Domain B</h2></div>
+  <div class="infobox"><strong>Rating Scale</strong><br>0 = Not observed | 1 = Occasionally/mild | 2 = Frequently/significant | 3 = Very frequently/severe</div>
+  ${rRatingTable('b1', 'B1: Stereotyped Movements or Object Use', 'Repetitive body movements or object use. Examples: hand flapping; rocking; spinning objects; lining up toys.')}
+  ${rImpactBox('b1', 'How often and in what situations? How do you respond?')}
+  ${rRatingTable('b2', 'B2: Insistence on Sameness & Rituals', 'Rigid about routines or transitions. Examples: distress with changes; insists on same route/cup/activity sequence.')}
+  ${rImpactBox('b2', 'What routines are most important? How do you manage changes?')}
+  ${rRatingTable('b3', 'B3: Highly Restricted Interests', 'Intense focus on specific objects or topics. Examples: strong attachment to one toy; fascination with spinning wheels.')}
+  ${rImpactBox('b3', 'What are their special interests? How does this affect daily life?')}
+  ${rRatingTable('b4', 'B4: Hyper/Hypo Reactivity to Sensory Input', 'Unusual sensory responses. Examples: covering ears; sensory seeking; distress with specific noises/textures.')}
+  ${rImpactBox('b4', 'Which sensory issues are most challenging? What helps?')}`;
+
+  if (sec.id === 'c_dev') return `<div class="sh"><span class="sbadge">4. Developmental & Functional Criteria</span><h2>📊 DSM-5 Domain C</h2></div>
+  <div class="infobox"><strong>Rating Scale</strong><br>0 = Not observed | 1 = Occasionally/mild | 2 = Frequently/significant | 3 = Very frequently/severe</div>
+  ${rRatingTable('c1', 'C1: Early Developmental Differences', 'Behaviours observable since early childhood. Examples: reduced eye contact in infancy; early sensory aversions; delayed gestures.')}
+  ${rRatingTable('c2', 'C2: Clinically Significant Impairment', 'Differences occur in multiple settings. Examples: similar challenges at home, school, community.')}
+  <div class="card"><label>In which settings do you observe these differences?</label><textarea id="fi_c2_settings" placeholder="Home, school, community, specific situations...">${esc(gv('c2_settings'))}</textarea></div>`;
+
+  if (sec.id === 'd_subscales') return `<div class="sh"><span class="sbadge">5. Communication & Interaction Sub-Scales</span><h2>🎯 Recommended for Non-Verbal Assessment</h2></div>
+  <div class="infobox"><strong>Rating Scale</strong><br>0 = Not observed | 1 = Occasionally/mild | 2 = Frequently/significant | 3 = Very frequently/severe</div>
+  ${rRatingTable('d1', 'Expressive Communication', 'How child communicates needs without speech. Examples: gestures, pulling by hand, vocalisations, AAC use.')}
+  ${rRatingTable('d2', 'Receptive Understanding', 'Ability to understand simple instructions or cues. Examples: follows 1-step tasks; inconsistent response to gestures.')}
+  ${rRatingTable('d3', 'Following Instructions', 'Response to routine phrases or visuals. Examples: follows instructions only with visuals; needs repeated modelling.')}
+  ${rRatingTable('d4', 'Joint Attention', 'Ability to share focus with another person. Examples: does not look where adult points; limited showing of objects.')}
+  ${rRatingTable('d5', 'Imitation Skills', 'Ability to copy actions. Examples: does not imitate clapping or simple actions even with modelling.')}`;
+
+  if (sec.id === 'e_regulation') return `<div class="sh"><span class="sbadge">6. Emotional Regulation & Behaviour</span><h2>❤️ Functional Observations</h2></div>
+  <div class="infobox"><strong>Rating Scale</strong><br>0 = Not observed | 1 = Occasionally/mild | 2 = Frequently/significant | 3 = Very frequently/severe</div>
+  ${rRatingTable('e1', 'Meltdowns / Shutdowns', 'Frequency and triggers of intense distress. Examples: screaming, crying, withdrawing, freezing, flopping.')}
+  ${rImpactBox('e1', 'What triggers meltdowns? How do you help them recover?')}
+  ${rRatingTable('e2', 'Separation Distress', 'Difficulty separating from preferred adults. Examples: crying, clinging, bolting toward parent.')}
+  ${rRatingTable('e3', 'Coping with Unpredictability', 'Tolerance for changes, surprises. Examples: distress when routines change; anxiety with new environments.')}
+  ${rRatingTable('e4', 'Transition Tolerance', 'Ability to move between tasks or locations. Examples: requires visual schedule; refuses to stop activities.')}
+  ${rImpactBox('e4', 'What transitions are difficult? What visual supports help?')}`;
+
+  if (sec.id === 'f_adaptive') return `<div class="sh"><span class="sbadge">7. Adaptive Functioning</span><h2>🏠 Daily Living Skills</h2></div>
+  <div class="infobox"><strong>Rating Scale</strong><br>0 = Not observed | 1 = Occasionally/mild | 2 = Frequently/significant | 3 = Very frequently/severe</div>
+  ${rRatingTable('f1', 'Self-Care Skills', 'Skills in feeding, toileting, hygiene, dressing. Examples: avoids brushing teeth; needs full support for dressing.')}
+  ${rImpactBox('f1', 'Which self-care areas are most challenging? What adaptations help?')}
+  ${rRatingTable('f2', 'Play Skills', 'Quality of play. Examples: limited pretend play; repetitive play; prefers sensory activities.')}
+  ${rRatingTable('f3', 'Daily Living Activities', 'Routine functioning. Examples: difficulty with bedtime routines; struggles with classroom tasks.')}
+  ${rImpactBox('f3', 'Which daily routines are hardest? What support works best?')}`;
+
+  if (sec.id === 'g_safety') return `<div class="sh"><span class="sbadge">8. Safety Awareness</span><h2>⚠️ Safety & Risk Management</h2></div>
+  <div class="infobox"><strong>Rating Scale</strong><br>0 = Not observed | 1 = Occasionally/mild | 2 = Frequently/significant | 3 = Very frequently/severe</div>
+  ${rRatingTable('g1', 'Safety Awareness', 'Understanding and responding to danger. Examples: bolting; climbing furniture unsafely; touching hot objects; poor road awareness.')}
+  ${rImpactBox('g1', 'What safety risks are most concerning? How do you keep them safe?')}
+  <div class="card"><label>Additional Safety Concerns or Observations</label><textarea id="fi_g_notes" placeholder="Any specific safety issues the assessor should know about...">${esc(gv('g_notes'))}</textarea></div>`;
+
+  return '';
+}
+
+function rRatingTable(id, title, desc) {
+  return `<div class="rating-table">
+    <div class="rating-head">${title}</div>
+    <div style="padding:12px 14px"><p style="font-size:12px;color:#666;margin-bottom:14px">${desc}</p>
+    <div class="rating-row">
+      <div class="rating-desc">Rating:</div>
+      <div class="rating-cell"><label class="rating-label"><input type="radio" name="r_${id}" value="0"${gv('r_' + id) == '0' ? ' checked' : ''} onchange="sv('r_' + '${id}', '0')">0<br>Not<br>observed</label></div>
+      <div class="rating-cell"><label class="rating-label"><input type="radio" name="r_${id}" value="1"${gv('r_' + id) == '1' ? ' checked' : ''} onchange="sv('r_' + '${id}', '1')">1<br>Occasionally/<br>mild</label></div>
+      <div class="rating-cell"><label class="rating-label"><input type="radio" name="r_${id}" value="2"${gv('r_' + id) == '2' ? ' checked' : ''} onchange="sv('r_' + '${id}', '2')">2<br>Frequently/<br>significant</label></div>
+      <div class="rating-cell"><label class="rating-label"><input type="radio" name="r_${id}" value="3"${gv('r_' + id) == '3' ? ' checked' : ''} onchange="sv('r_' + '${id}', '3')">3<br>Very frequently/<br>severe</label></div>
+    </div></div>
+  </div>`;
+}
+
+function rImpactBox(id, prompt) {
+  return `<div class="impact-box">
+    <label>${prompt}</label>
+    <textarea id="fi_${id}_impact" placeholder="Describe the impact and how you manage this...">${esc(gv(id + '_impact'))}</textarea>
+  </div>`;
+}
+
+function rDone() {
+  const scores = calcScores();
+  const summary = genSummary(scores);
+  return `<div class="dw"><div class="dc">
+  <div style="font-size:52px;margin-bottom:14px">✓</div>
+  <h2>Assessment Complete & Scored!</h2>
+  <p>Your autism evidence questionnaire has been automatically scored and summarised below.</p>
+  <div style="background:#eaf4f2;border:1.5px solid var(--teal);border-radius:12px;padding:16px;margin:20px 0;text-align:left">
+    <button class="btn bte" onclick="sendReport()" style="margin-bottom:8px">📧 Email Report</button>
+    <button class="btn bts" onclick="copyReport()">📋 Copy to Clipboard</button>
+  </div>
+  <div id="summary" style="margin:20px 0">${summary}</div>
+  <textarea id="rp" style="width:100%;min-height:250px;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:11px;font-family:monospace;margin:20px 0" readonly>${genFullReport(scores)}</textarea>
+  </div></div>`;
+}
+
+function calcScores() {
+  const domains = {
+    A: {items: ['a1', 'a2', 'a3'], name: 'Social Communication & Interaction'},
+    B: {items: ['b1', 'b2', 'b3', 'b4'], name: 'Restricted & Repetitive Behaviours'},
+    C: {items: ['c1', 'c2'], name: 'Developmental & Functional Criteria'},
+    D: {items: ['d1', 'd2', 'd3', 'd4', 'd5'], name: 'Communication Subscales'},
+    E: {items: ['e1', 'e2', 'e3', 'e4'], name: 'Emotional Regulation & Behaviour'},
+    F: {items: ['f1', 'f2', 'f3'], name: 'Adaptive Functioning'},
+    G: {items: ['g1'], name: 'Safety Awareness'}
+  };
+  
+  let scores = {};
+  let total = 0;
+  let maxTotal = 0;
+  
+  for (const [key, domain] of Object.entries(domains)) {
+    let domainScore = 0;
+    let domainMax = 0;
+    for (const item of domain.items) {
+      const val = parseInt(gv('r_' + item)) || 0;
+      domainScore += val;
+      domainMax += 3;
+    }
+    scores[key] = {name: domain.name, score: domainScore, max: domainMax, items: domain.items};
+    total += domainScore;
+    maxTotal += domainMax;
+  }
+  
+  scores.TOTAL = {score: total, max: maxTotal, percent: Math.round((total / maxTotal) * 100)};
+  return scores;
+}
+
+function genSummary(scores) {
+  let html = '';
+  
+  for (const [key, data] of Object.entries(scores)) {
+    if (key === 'TOTAL') continue;
+    const percent = Math.round((data.score / data.max) * 100);
+    const badge = percent <= 25 ? 'score-low' : percent <= 50 ? 'score-med' : 'score-high';
+    
+    html += `<div class="summary-section">
+      <h3>${key}: ${data.name}</h3>
+      <div class="summary-item">
+        <strong>Score:</strong> <span class="score-box ${badge}">${data.score} / ${data.max}</span> (${percent}%)
+      </div>`;
+    
+    for (const item of data.items) {
+      const rating = gv('r_' + item);
+      const impact = gv(item + '_impact');
+      if (rating || impact) {
+        html += `<div class="summary-item">
+          <strong>${item.toUpperCase()}:</strong> Rating ${rating || '—'}`;
+        if (impact) html += `<br><em>"${esc(impact)}"</em>`;
+        html += `</div>`;
+      }
+    }
+    
+    html += `</div>`;
+  }
+  
+  const total = scores.TOTAL;
+  html = `<div class="summary-section">
+    <h3>Overall Autism Evidence Score</h3>
+    <div class="summary-item">
+      <strong>Total Score:</strong> <span class="score-box ${total.percent > 50 ? 'score-high' : 'score-med'}">${total.score} / ${total.max}</span> (${total.percent}%)
+    </div>
+    <div class="summary-item" style="font-size:13px;margin-top:12px;padding-top:12px;border-top:1px solid #ddd">
+      ${total.percent >= 70 ? '⚠️ <strong>High level of autism characteristics observed across DSM-5 domains</strong>' : total.percent >= 40 ? '⚠️ <strong>Moderate level of autism characteristics observed</strong>' : '✓ <strong>Lower level of autism characteristics observed</strong>'}
+    </div>
+  </div>` + html;
+  
+  return html;
+}
+
+function genFullReport(scores) {
+  let r = `AUTISM EVIDENCE QUESTIONNAIRE - DSM-5 DOMAINS\n${ST.version === 'parent' ? 'PARENT/CARER' : 'SCHOOL STAFF'} VERSION\n`;
+  r += `${'='.repeat(60)}\n\n`;
+  r += `CHILD DETAILS\n${'-'.repeat(60)}\n`;
+  r += `Name: ${gv('forename')} ${gv('surname')}\nDate of Birth: ${gv('dob')}\nAge: ${gv('age')}\n`;
+  r += `Assessed by: ${gv('assessor')} (${gv('role')})\nDate: ${gv('date')}\n\n`;
+  
+  r += `SCORED RESULTS\n${'-'.repeat(60)}\n`;
+  r += `Overall Autism Evidence Score: ${scores.TOTAL.score} / ${scores.TOTAL.max} (${scores.TOTAL.percent}%)\n\n`;
+  
+  for (const [key, data] of Object.entries(scores)) {
+    if (key === 'TOTAL') continue;
+    const percent = Math.round((data.score / data.max) * 100);
+    r += `${key}: ${data.name}\nScore: ${data.score} / ${data.max} (${percent}%)\n`;
+    for (const item of data.items) {
+      const rating = gv('r_' + item);
+      const impact = gv(item + '_impact');
+      r += `  ${item.toUpperCase()}: ${rating || '—'}`;
+      if (impact) r += `\n    Impact/Management: ${impact}`;
+      r += `\n`;
+    }
+    r += `\n`;
+  }
+  
+  if (gv('g_notes')) r += `ADDITIONAL SAFETY NOTES:\n${gv('g_notes')}\n\n`;
+  r += `${'='.repeat(60)}\nGenerated: ${new Date().toLocaleString()}\n`;
+  return r;
+}
+
+function sendReport() {
+  const scores = calcScores();
+  const report = genFullReport(scores);
+  const subject = `Autism Evidence Questionnaire - ${gv('forename')} ${gv('surname')}`;
+  const mailtoUrl = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(report);
+  window.location.href = mailtoUrl;
+}
+
+function copyReport() {
+  const scores = calcScores();
+  const report = genFullReport(scores);
+  navigator.clipboard.writeText(report).then(() => {
+    const btn = event.target;
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => { btn.textContent = orig; }, 2000);
+  });
+}
+
+function cAll() {
+  document.querySelectorAll('[id^="fi_"]').forEach(el => { sv(el.id.slice(3), el.value); });
+}
+
+function bForm() {}
+
+lST();
+render();
+</script>
+</body>
+</html>
